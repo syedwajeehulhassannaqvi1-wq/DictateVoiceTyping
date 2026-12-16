@@ -1,4 +1,4 @@
 {
-  "versionName": "1.5",
-  "whatsNew": "DictateVoiceTyping"
+  "versionName": "1.6",
+  "whatsNew": "FETCH ONLINE MODELS\n \n \n1. AI کے Combo Box میں ہم نے جو AI منتخب کیا ہو، اس کے تمام دستیاب Online Models نظر آنے چاہئیں۔ جس Model کو ہم منتخب کریں، وہ مستقل طور پر Save ہو جائے اور ایپ بند کرنے یا دوبارہ کھولنے کے بعد بھی وہی Model منتخب رہے۔\n \n2. API Keys کے لیے بھی یہی نظام ہونا چاہیے۔ AI کے Combo Box میں جو Provider منتخب ہو، صرف اسی Provider کے متعلقہ API Key کے Added Boxes نظر آنے چاہئیں۔\n \n\n \nمثال کے طور پر، اگر ہم Google AI منتخب کریں تو صرف Google AI کے API Key والے Added Boxes نظر آئیں۔ اگر ہم کوئی دوسرا AI Provider منتخب کریں تو صرف اسی کے متعلقہ API Key کے Added Boxes دکھائی دیں۔ دوسرے Providers کے API Key والے Added Boxes نظر نہ آئیں۔\n \n\n3. منتخب کردہ AI Provider، Online Model اور اس کی API Key کی Settings مستقل طور پر Save رہنی چاہئیں اور ایپ دوبارہ کھولنے پر بھی تبدیل نہیں ہونی چاہئیں۔"
 }
