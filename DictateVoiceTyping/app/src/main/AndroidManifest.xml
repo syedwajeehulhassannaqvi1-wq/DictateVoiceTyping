@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <!-- Recent Screenshots: only to list the screenshots of the last hour (Android 13+). Asked by the person with the normal Android question,
+         only when the person taps "Allow access". The photo picker (Choose photo) needs no permission. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
+        android:theme="@android:style/Theme.DeviceDefault.Light">
+
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".SettingsActivity" android:exported="true" android:label="Settings" />
+        <activity android:name=".AddWordActivity" android:exported="false" android:label="Add word to dictionary" />
+        <activity android:name=".DictSearchActivity" android:exported="false" android:label="Search, edit and delete dictionary words" />
+        <activity android:name=".TypingBoxActivity" android:exported="false" android:label="Typing box"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!-- Clipboard history: the edit box of one saved item. Not exported; gets only the id of the item. -->
+        <activity android:name=".ClipEditActivity" android:exported="false" android:label="Edit clipboard item"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Clipboard favorites: the edit box of one favorite and the search box of the favorites. Not exported. -->
+        <activity android:name=".FavEditActivity" android:exported="false" android:label="Edit favorite"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".FavSearchActivity" android:exported="false" android:label="Search favorites"
+            android:windowSoftInputMode="adjustResize|stateVisible" />
+
+        <!-- Recent Screenshots: invisible helper that shows the Android photo-access question or the Android photo picker. -->
+        <activity android:name=".ShotPickActivity" android:exported="false" android:label="Photos"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true" />
+
+        <!-- Removes the clipboard items and the temporary pictures when their one hour is over. Only this app can call it. -->
+        <receiver android:name=".ClipExpiryReceiver" android:exported="false" />
+
+        <!-- Hands one temporary screenshot copy to the chat that has the text box open (commitContent or Share). Not exported: read only, one
+             picture at a time, through the permission that the keyboard grants. The copy is deleted when its hour is over. -->
+        <provider
+            android:name=".ShotProvider"
+            android:authorities="com.wajeeh.dictate.shots"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- Optional helper, off until the user turns it on in the Android accessibility settings: finds the Send button of the
+             open app for the keyboard's "swipe right goes to Send". The keyboard works the same without it. -->
+        <service
+            android:name=".SendFocusService"
+            android:exported="true"
+            android:label="@string/send_focus_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/send_focus_service" />
+        </service>
+
+        <!-- Hands one sticker picture to the app that has the text box open (commitContent). Not exported: read only, one sticker at a
+             time, through the permission that the keyboard grants. The pictures come from the app's own assets (no internet). -->
+        <provider
+            android:name=".StickerProvider"
+            android:authorities="com.wajeeh.dictate.stickers"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- The keyboard (IME). -->
+        <service
+            android:name=".DictateIME"
+            android:exported="true"
+            android:label="@string/ime_label"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method" />
+        </service>
+    </application>
+</manifest>
