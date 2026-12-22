@@ -1,0 +1,5 @@
+# Common emoji shown first in the Recent tab (own selection). Emoji you use are put in front of these.
+😂 ❤️ 😍 🤣 😊 🙏 💕 😭 😘 👍 😅 👏 😁 🔥 💔 💖 💙 😢 🤔 😆
+🙄 💪 😉 👌 🤗 💜 😔 😎 😇 🌹 🤦 🎉 ❤️‍🔥 💞 ✌️ ✨ 🤷 😱 😌
+🌸 🙌 😋 💀 😀 😃 😄 🥰 🤩 🥺 😜 🤭 😴 😡 😤 😳 🥳 😬 🫡
+👋 🤝 💯 ✅ ❌ ⭐ 🌙 🕌 🎂 🎁 💐 ☕ 🍕 🚗 ✈️ 🏠 📱 💰 ⚽ 🇵🇰
