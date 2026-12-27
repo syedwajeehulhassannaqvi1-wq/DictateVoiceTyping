@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dictate Voice Typing</string>
+    <string name="ime_label">Dictate Voice Typing keyboard</string>
+    <string name="send_focus_label">Dictate Voice Typing: Send button finder</string>
+    <string name="send_focus_description">Optional. When you swipe right on a character key of the Dictate Voice Typing keyboard, the screen reader focus moves to the Send button of the chat or group that is open. It reads no text and clicks nothing.</string>
+</resources>
