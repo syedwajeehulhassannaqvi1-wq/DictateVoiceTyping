@@ -1,0 +1,33 @@
+Accessibility: کہاں کیا کیا گیا ہے (کوڈ پڑھ کر لکھا گیا؛ v99 فون پر ٹیسٹ نہیں ہوا)
+
+1. کی بورڈ کی keys اور بٹن (DictateIME.java)
+- بولے جانے والے نام، click اور long press کے actions۔
+- نام کے اندر حرف بہ حرف اور لفظ بہ لفظ حرکت (Jieshuo Character by Character)۔
+- Double touch بند ہو تو انگلی اٹھانے پر ٹائپ (TalkBack / Jieshuo)۔
+- Status پیغامات بولے جاتے ہیں۔ کی بورڈ Settings کے اندر headings۔
+
+2. Emoji اور Stickers panels (EmojiPanel.java, StickerPanel.java)
+- Panel کا نام، ہر چیز کا بولا جانے والا node، حرف اور لفظ کی حرکت۔
+- Emoji پر "Skin tone"، sticker پر "Insert sticker" اور "Insert as emoji text" actions۔
+
+3. Clipboard اور Recent screenshots (ClipPanel.java, ShotPanel.java, PanelA11y.java)
+- Panel کا نام۔ ہر row ایک مکمل node، actions menu میں Edit، Copy، Delete وغیرہ۔
+- Selection mode میں row چیک باکس کی طرح بتاتی ہے کہ منتخب ہے یا نہیں۔
+
+4. Voice typing (UiEcho.java, Cues.java)
+- مائیک میں سنائی دینے والے کی بورڈ کے بٹنوں کے نام متن سے نکالے جاتے ہیں۔
+- ہر مرحلے کے لیے آواز اور/یا vibration، Settings سے۔
+
+5. ایپ کی screens (Ui.java, VoiceSettingsActivity.java, Style.java)
+- پیغامات Toast سے، تاکہ screen reader پڑھے۔
+- Voice Settings میں labels اپنی فہرستوں سے جڑے ہیں۔ Headings۔
+
+6. Gesture controls (DictateIME.java, SwipeGesture.java)
+- دو انگلی دائیں: Translation۔ دو انگلی بائیں: Emoji۔ Swipe up: edit box پر focus۔
+- Screen reader جو gesture خود لے لے وہ کی بورڈ تک نہیں پہنچتا۔
+
+7. Accessibility service (EditFocusService.java, FocusConsentActivity.java)
+- اختیاری، صرف Swipe up کے focus کے لیے۔ isAccessibilityTool="true"۔
+
+ہر release سے پہلے TalkBack اور Jieshuo دونوں سے اوپر کے ساتوں حصے آزمائیں۔
+خاص طور پر دیکھیں کہ Settings screens کے ہر edit box اور فہرست کا نام بولا جاتا ہے۔
