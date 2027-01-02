@@ -1,0 +1,28 @@
+PLAY STORE TEXT (check every line against the app on a phone before you publish it)
+
+Short description:
+Voice typing keyboard made for blind and low vision screen reader users.
+
+Full description:
+Dictate Voice Typing is a keyboard made for blind and low vision people. It is designed for use with screen readers
+such as TalkBack and Jieshuo.
+- Dictate text by voice and correct it.
+- Keys and buttons have spoken names.
+- Optional swipe gestures for Translation and Emoji.
+- Character by character and word by word reading of key names.
+- Optional typing by lifting the finger on a key.
+- Emoji, sticker, clipboard and screenshot panels with screen reader names and actions.
+- Optional sound and vibration cues.
+When AI features are on, your recording or text is sent over the internet to the AI service you choose.
+
+Accessibility service (optional):
+The app uses the AccessibilityService API for one purpose: on Swipe up it moves the screen reader focus to the edit box,
+so a blind user can leave the keyboard quickly. To find the box it can access window content. This service collects,
+stores and shares nothing.
+
+Play Console declaration:
+Core feature: Swipe up moves screen reader focus from the keyboard to the edit box.
+Disability: Vision.
+Target users: Blind and low vision people who type with a screen reader.
+Video: open the app; Gesture controls > Swipe up; show the disclosure, tap No; tick again, tap Agree; turn the service on;
+swipe up in a text box with the screen reader on.

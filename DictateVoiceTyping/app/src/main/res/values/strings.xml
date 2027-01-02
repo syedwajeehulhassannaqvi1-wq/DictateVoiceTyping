@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dictate Voice Typing</string>
+    <string name="ime_label">Dictate Voice Typing keyboard</string>
+    <string name="edit_focus_label">Dictate: edit box focus</string>
+    <string name="edit_focus_description">Accessibility help for blind and low vision users. Optional. Swipe up on the Dictate keyboard moves the screen reader focus to the edit box. Nothing is collected, stored or shared.</string>
+    <string name="app_access_description">A voice typing keyboard made for blind and low vision users, designed for use with screen readers such as TalkBack and Jieshuo.</string>
+</resources>
